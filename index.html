@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SYKO Pulse — Niche Performance Audit Dataset</title>
+<style>
+body{font-family:Arial,sans-serif;margin:0;background:#0f172a;color:#e2e8f0}
+header{padding:24px;max-width:1100px;margin:auto}
+h1{font-size:24px;margin:0 0 8px}h2{font-size:18px;margin-top:28px}
+p,li{font-size:14px;line-height:1.5;color:#cbd5e1}
+a{color:#38bdf8}
+.wrap{max-width:1100px;margin:auto;padding:0 24px 40px}
+.card{background:#1e293b;border:1px solid #334155;border-radius:10px;padding:16px;margin:12px 0}
+table{border-collapse:collapse;font-size:12px;width:100%}
+th,td{border:1px solid #334155;padding:5px 7px;text-align:left;vertical-align:top}
+th{background:#0f172a;position:sticky;top:0;cursor:pointer;white-space:nowrap}
+tr:nth-child(even) td{background:#16213a}
+input,select,button{background:#0f172a;color:#e2e8f0;border:1px solid #475569;border-radius:6px;padding:7px 10px;font-size:13px;margin:4px 4px 4px 0}
+button{cursor:pointer;background:#0369a1;border-color:#0369a1}
+.tabs button{background:#1e293b}.tabs button.on{background:#0369a1}
+.muted{color:#94a3b8;font-size:13px}
+.rank td:first-child{font-weight:bold}
+</style></head><body>
+<header><h1>SYKO Pulse — Niche Performance Audit Dataset</h1>
+<p>Faceless-documentary YouTube niches, ranked by real 12-month performance. Videos published 9 Dec 2025 – 9 Dec 2026. <b>13 niches, 323 channels, 37,492 videos.</b></p></header>
+<div class="wrap">
+<div class="card"><h2>Niche ranking (median views / day, established channels)</h2>
+<table class="rank"><thead><tr><th>#</th><th>Niche</th><th>Median views/day</th><th>Established channels</th><th>Confidence</th></tr></thead><tbody>
+<tr><td>1</td><td>Crime / True Crime</td><td>1,581.6</td><td>22</td><td>High</td></tr>
+<tr><td>2</td><td>Technology / AI</td><td>1,177.0</td><td>—</td><td>Low (generalists inflated)</td></tr>
+<tr><td>3</td><td>Mysteries / Paranormal</td><td>1,061.2</td><td>4</td><td>Thin evidence, high upside</td></tr>
+<tr><td>4</td><td>Disasters / Aviation</td><td>693.3</td><td>15</td><td>High</td></tr>
+<tr><td>5</td><td>CIA / Intelligence / Espionage</td><td>670.9</td><td>4</td><td>Low (thin dedicated evidence)</td></tr>
+<tr><td>6</td><td>Politics / Geopolitics</td><td>637.8</td><td>17</td><td>High</td></tr>
+<tr><td>7</td><td>Business / Finance</td><td>620.5</td><td>17</td><td>High</td></tr>
+<tr><td>8</td><td>Geography / Culture</td><td>486.6</td><td>17</td><td>High</td></tr>
+<tr><td>9</td><td>History / Wars / Empires</td><td>343.0</td><td>18</td><td>High</td></tr>
+<tr><td>10</td><td>Education / Biography</td><td>272.0</td><td>9</td><td>Medium</td></tr>
+<tr><td>11</td><td>Science / Space / Nature / Wildlife</td><td>183.4</td><td>19</td><td>High</td></tr>
+<tr><td>12</td><td>Gaming / Internet Culture</td><td>72.5</td><td>9</td><td>High</td></tr>
+<tr><td>13</td><td>Health / Psychology</td><td>55.9</td><td>3</td><td>Weakest faceless niche</td></tr>
+</tbody></table>
+<p class="muted">Method: median of channel-median views/day among established channels (10,000+ subscribers, 10+ videos in window). Views/day = current views / days since publication. Shorts = duration ≤ 61s. Hindi-language channels dominate top videos in History, Politics, Business and Disasters.</p></div>
+
+<div class="card"><h2>Download the data (CSV)</h2>
+<p>Full original files, free to use:</p>
+<ul>
+<li><a href="channels.csv">channels.csv</a> — 323 channels, 14 columns</li>
+<li><a href="videos.csv">videos.csv</a> — 37,492 videos, 13 columns (6.6 MB)</li>
+</ul>
+<p>Videos split into 8 small parts (each under 1 MB, each with header row):</p>
+<ul>
+<li><a href="videos-part01.csv">videos-part01.csv</a> (5,135 videos)</li>
+<li><a href="videos-part02.csv">videos-part02.csv</a> (4,848 videos)</li>
+<li><a href="videos-part03.csv">videos-part03.csv</a> (4,922 videos)</li>
+<li><a href="videos-part04.csv">videos-part04.csv</a> (4,978 videos)</li>
+<li><a href="videos-part05.csv">videos-part05.csv</a> (5,212 videos)</li>
+<li><a href="videos-part06.csv">videos-part06.csv</a> (4,461 videos)</li>
+<li><a href="videos-part07.csv">videos-part07.csv</a> (4,822 videos)</li>
+<li><a href="videos-part08.csv">videos-part08.csv</a> (3,114 videos)</li>
+</ul>
+<p class="muted">Source: YouTube Data API v3 audit, 9 Dec 2026. Repository: <a href="https://github.com/ansumahi12-lab/SYKO-PULSE-DATASET">SYKO-PULSE-DATASET</a>.</p></div>
+
+<div class="card">
+<div class="tabs"><button id="tabC" class="on" onclick="show('c')">Channels (323)</button>
+<button id="tabV" onclick="show('v')">Videos (37,492)</button></div>
+<div id="panelC">
+<input id="qC" placeholder="Search channels..." oninput="render('c')">
+<select id="fC" onchange="render('c')"><option value="">All niches</option></select>
+<button onclick="copyVis('c')">Copy visible rows</button>
+<span id="cntC" class="muted"></span>
+<div style="overflow:auto;max-height:520px"><table><thead id="hC"></thead><tbody id="bC"></tbody></table></div>
+<button onclick="more('c')">Show more</button>
+</div>
+<div id="panelV" style="display:none">
+<input id="qV" placeholder="Search videos..." oninput="render('v')">
+<select id="fV" onchange="render('v')"><option value="">All niches</option></select>
+<select id="tV" onchange="render('v')"><option value="">Long-form + Shorts</option><option value="0">Long-form only</option><option value="1">Shorts only</option></select>
+<button onclick="copyVis('v')">Copy visible rows</button>
+<span id="cntV" class="muted"></span>
+<div style="overflow:auto;max-height:520px"><table><thead id="hV"></thead><tbody id="bV"></tbody></table></div>
+<button onclick="more('v')">Show more</button>
+</div></div>
+</div>
+<script>
+let D={c:{rows:[],head:[],shown:50,sort:-1,dir:1},v:{rows:[],head:[],shown:50,sort:-1,dir:1}};
+function parse(t){let r=[],row=[],cur='',q=false;for(let i=0;i<t.length;i++){let ch=t[i];if(q){if(ch=='"'){if(t[i+1]=='"'){cur+='"';i++}else q=false}else cur+=ch}else{if(ch=='"')q=true;else if(ch==','){row.push(cur);cur=''}else if(ch=='\n'){row.push(cur);r.push(row);row=[];cur=''}else if(ch!='\r')cur+=ch}}if(cur!==''||row.length){row.push(cur);r.push(row)}return r}
+async function load(url){let t=await (await fetch(url)).text();let rows=parse(t);return {head:rows[0],rows:rows.slice(1)}}
+async function init(){
+ let c=await load('channels.csv');D.c.head=c.head;D.c.rows=c.rows;
+ let parts=[];for(let i=1;i<=8;i++){let p=await load('videos-part0'+i+'.csv');if(i==1)D.v.head=p.head;parts.push(...p.rows)}
+ D.v.rows=parts;
+ fillFilter('fC',D.c.rows,0);fillFilter('fV',D.v.rows,0);
+ render('c');render('v');
+}
+function fillFilter(id,rows,ci){let s=document.getElementById(id);let set=[...new Set(rows.map(r=>r[ci]))].sort();set.forEach(n=>{let o=document.createElement('option');o.textContent=n;s.appendChild(o)})}
+function show(w){document.getElementById('panelC').style.display=w=='c'?'':'none';document.getElementById('panelV').style.display=w=='v'?'':'none';document.getElementById('tabC').className=w=='c'?'on':'';document.getElementById('tabV').className=w=='v'?'on':''}
+function filtered(w){let q=(document.getElementById('q'+w.toUpperCase()).value||'').toLowerCase();let f=document.getElementById('f'+w.toUpperCase()).value;let rows=D[w].rows.filter(r=>(!f||r[0]==f)&&(!q||r.join(' ').toLowerCase().includes(q)));if(w=='v'){let t=document.getElementById('tV').value;if(t!=='')rows=rows.filter(r=>r[8]==t)}let s=D[w].sort;if(s>=0){rows=[...rows].sort((a,b)=>{let x=a[s],y=b[s];let nx=parseFloat(x),ny=parseFloat(y);let cmp=(!isNaN(nx)&&!isNaN(ny))?nx-ny:String(x).localeCompare(String(y));return cmp*D[w].dir})}return rows}
+function render(w){let rows=filtered(w);let h=D[w].head;let th=document.getElementById('h'+w.toUpperCase());th.innerHTML='<tr>'+h.map((c,i)=>'<th onclick="sortBy(\''+w+'\','+i+')">'+c+'</th>').join('')+'</tr>';let tb=document.getElementById('b'+w.toUpperCase());let n=Math.min(D[w].shown,rows.length);tb.innerHTML=rows.slice(0,n).map(r=>'<tr>'+r.map(c=>'<td>'+String(c??'').replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</td>').join('')+'</tr>').join('');document.getElementById('cnt'+w.toUpperCase()).textContent='Showing '+n+' of '+rows.length+' matching rows ('+D[w].rows.length+' total)'}
+function sortBy(w,i){if(D[w].sort==i)D[w].dir*=-1;else{D[w].sort=i;D[w].dir=1}render(w)}
+function more(w){D[w].shown+=50;render(w)}
+function copyVis(w){let rows=filtered(w).slice(0,D[w].shown);let t=[D[w].head.join(',')].concat(rows.map(r=>r.map(c=>{c=String(c??'');return /[",\n]/.test(c)?'"'+c.replace(/"/g,'""')+'"':c}).join(','))).join('\n');navigator.clipboard.writeText(t).then(()=>alert('Copied '+rows.length+' rows'))}
+init();
+</script></body></html>
