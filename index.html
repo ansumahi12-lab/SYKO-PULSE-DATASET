@@ -58,6 +58,7 @@ button{cursor:pointer;background:#0369a1;border-color:#0369a1}
 <li><a href="videos-part07.csv">videos-part07.csv</a> (4,822 videos)</li>
 <li><a href="videos-part08.csv">videos-part08.csv</a> (3,114 videos)</li>
 </ul>
+<p>Editing style: every channel row now has a <b>Style clip (15s)</b> link — it plays the channel's top video's first 15 seconds (the hook), where its editing style shows. Top 3 channels get a full written style breakdown below.</p>
 <p class="muted">Source: YouTube Data API v3 audit, 9 Dec 2026. Repository: <a href="https://github.com/ansumahi12-lab/SYKO-PULSE-DATASET">SYKO-PULSE-DATASET</a>.</p></div>
 
 <div class="card">
@@ -83,9 +84,12 @@ button{cursor:pointer;background:#0369a1;border-color:#0369a1}
 </div>
 <script>
 let D={c:{rows:[],head:[],shown:50,sort:-1,dir:1},v:{rows:[],head:[],shown:50,sort:-1,dir:1}};
+let TOP={};
+async function loadTop(){try{TOP=await (await fetch('top-video.json')).json()}catch(e){TOP={}}}
 function parse(t){let r=[],row=[],cur='',q=false;for(let i=0;i<t.length;i++){let ch=t[i];if(q){if(ch=='"'){if(t[i+1]=='"'){cur+='"';i++}else q=false}else cur+=ch}else{if(ch=='"')q=true;else if(ch==','){row.push(cur);cur=''}else if(ch=='\n'){row.push(cur);r.push(row);row=[];cur=''}else if(ch!='\r')cur+=ch}}if(cur!==''||row.length){row.push(cur);r.push(row)}return r}
 async function load(url){let t=await (await fetch(url)).text();let rows=parse(t);return {head:rows[0],rows:rows.slice(1)}}
 async function init(){
+ await loadTop();
  let c=await load('channels.csv');D.c.head=c.head;D.c.rows=c.rows;
  let parts=[];for(let i=1;i<=8;i++){let p=await load('videos-part0'+i+'.csv');if(i==1)D.v.head=p.head;parts.push(...p.rows)}
  D.v.rows=parts;
@@ -95,7 +99,7 @@ async function init(){
 function fillFilter(id,rows,ci){let s=document.getElementById(id);let set=[...new Set(rows.map(r=>r[ci]))].sort();set.forEach(n=>{let o=document.createElement('option');o.textContent=n;s.appendChild(o)})}
 function show(w){document.getElementById('panelC').style.display=w=='c'?'':'none';document.getElementById('panelV').style.display=w=='v'?'':'none';document.getElementById('tabC').className=w=='c'?'on':'';document.getElementById('tabV').className=w=='v'?'on':''}
 function filtered(w){let q=(document.getElementById('q'+w.toUpperCase()).value||'').toLowerCase();let f=document.getElementById('f'+w.toUpperCase()).value;let rows=D[w].rows.filter(r=>(!f||r[0]==f)&&(!q||r.join(' ').toLowerCase().includes(q)));if(w=='v'){let t=document.getElementById('tV').value;if(t!=='')rows=rows.filter(r=>r[8]==t)}let s=D[w].sort;if(s>=0){rows=[...rows].sort((a,b)=>{let x=a[s],y=b[s];let nx=parseFloat(x),ny=parseFloat(y);let cmp=(!isNaN(nx)&&!isNaN(ny))?nx-ny:String(x).localeCompare(String(y));return cmp*D[w].dir})}return rows}
-function render(w){let rows=filtered(w);let h=D[w].head;let th=document.getElementById('h'+w.toUpperCase());th.innerHTML='<tr>'+h.map((c,i)=>'<th onclick="sortBy(\''+w+'\','+i+')">'+c+'</th>').join('')+'</tr>';let tb=document.getElementById('b'+w.toUpperCase());let n=Math.min(D[w].shown,rows.length);tb.innerHTML=rows.slice(0,n).map(r=>'<tr>'+r.map(c=>'<td>'+String(c??'').replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</td>').join('')+'</tr>').join('');document.getElementById('cnt'+w.toUpperCase()).textContent='Showing '+n+' of '+rows.length+' matching rows ('+D[w].rows.length+' total)'}
+function render(w){let rows=filtered(w);let h=D[w].head;let th=document.getElementById('h'+w.toUpperCase());let heads=h.map((c,i)=>'<th onclick="sortBy(\''+w+'\','+i+')">'+c+'</th>');if(w=='c')heads.push('<th>Style clip (15s)</th>');th.innerHTML='<tr>'+heads.join('')+'</tr>';let tb=document.getElementById('b'+w.toUpperCase());let n=Math.min(D[w].shown,rows.length);tb.innerHTML=rows.slice(0,n).map(r=>{let cells=r.map(c=>'<td>'+String(c??'').replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</td>').join('');if(w=='c'){let t=TOP[r[2]];cells+=t?'<td><a href="https://www.youtube.com/embed/'+t.video_id+'?start=0&end=15&autoplay=1" target="_blank" rel="noopener">&#9654; 15s clip</a></td>':'<td class="muted">—</td>'}return '<tr>'+cells+'</tr>'}).join('');document.getElementById('cnt'+w.toUpperCase()).textContent='Showing '+n+' of '+rows.length+' matching rows ('+D[w].rows.length+' total)'}
 function sortBy(w,i){if(D[w].sort==i)D[w].dir*=-1;else{D[w].sort=i;D[w].dir=1}render(w)}
 function more(w){D[w].shown+=50;render(w)}
 function copyVis(w){let rows=filtered(w).slice(0,D[w].shown);let t=[D[w].head.join(',')].concat(rows.map(r=>r.map(c=>{c=String(c??'');return /[",\n]/.test(c)?'"'+c.replace(/"/g,'""')+'"':c}).join(','))).join('\n');navigator.clipboard.writeText(t).then(()=>alert('Copied '+rows.length+' rows'))}
